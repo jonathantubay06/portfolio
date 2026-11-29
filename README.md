@@ -88,7 +88,8 @@ footer's `d-only` line.
 Start-up and frame cost were measured on 2026-11-29; what was changed and
 what was left alone (and why) is in the follow-up section of
 [docs/audit-2026-11-26.md](docs/audit-2026-11-26.md). The `.glb` models are
-served as `model/gltf-binary` (see `netlify.toml`).
+served as `model/gltf-binary` (see `netlify.toml`); Netlify does not
+compress them in transit.
 
 ## Images
 
