@@ -85,6 +85,11 @@ The room's models, credits and how to add one are in
 [docs/3d-room.md](docs/3d-room.md). Every CC BY model is credited in the
 footer's `d-only` line.
 
+Start-up and frame cost were measured on 2026-11-29; what was changed and
+what was left alone (and why) is in the follow-up section of
+[docs/audit-2026-11-26.md](docs/audit-2026-11-26.md). The `.glb` models are
+served as `model/gltf-binary` (see `netlify.toml`).
+
 ## Images
 
 `img/preview-*.webp` are the full-size renders. Each has `-360w`, `-720w`

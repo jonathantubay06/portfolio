@@ -3,6 +3,7 @@
 ═══════════════════════════════════════ */
 const scrollBar = document.getElementById('scroll-bar');
 const navEl     = document.querySelector('nav');
+const bttRing   = document.querySelector('.btt-progress');
 let scrollTicking = false; // flag prevents queueing multiple rAF calls per scroll event
 
 function onScroll() {
@@ -18,11 +19,10 @@ function onScroll() {
 
     // Progress bar: what % of the page has been scrolled
     const pct = maxScroll > 0 ? (sy / maxScroll) * 100 : 0;
-    scrollBar.style.width = pct + '%';
+    scrollBar.style.transform = 'scaleX(' + (pct / 100).toFixed(4) + ')';
 
     // Back-to-top ring: fill the SVG circle based on scroll progress
     // circumference = 2π × r18 ≈ 113.1 — dashoffset 113.1 = empty, 0 = full
-    const bttRing = document.querySelector('.btt-progress');
     if (bttRing) bttRing.style.strokeDashoffset = (113.1 * (1 - pct / 100)).toFixed(2);
 
     // Show back-to-top button only after scrolling 400px — any earlier and it

@@ -38,6 +38,8 @@ The tokens live in `src/styles/00-base.css` and `23-light-mode.css`. Light mode 
 
 - Use transform and opacity only. Motion is authored moments, not loops: an effect runs once when it scrolls into view, then rests. The marquee and live wallpaper are the deliberate exceptions on desktop.
 - Easing: `cubic-bezier(.4,0,.2,1)` for runs, `ease` for state changes. Durations are .2 to .35s for UI and about 2.2s for one-off reveals.
+- Never write `transition:all`. Give the duration and use `transition-property:var(--tp)` (the list in `00-base.css`), adding any extra property after it.
+- Things that close fade out in about .16s (chat panel, video and review dialogs); the dialog fade sits behind `@supports (overlay:auto)`.
 - `prefers-reduced-motion` turns off the runs and keeps the end state visible. The default state is always complete and readable without JS.
 - Rich motion runs on desktop, lighter motion on tablet, and the phone world is static shots with scroll-linked reveals.
 
@@ -58,4 +60,5 @@ The tokens live in `src/styles/00-base.css` and `23-light-mode.css`. Light mode 
 - No new accent colours, purple gradients or glassmorphism stacks.
 - No body opacity fades: they leave a blank page on iOS.
 - No `startViewTransition` on WebKit.
+- No animating `width`, `height`, `top` or `left` for progress or movement: scale or translate instead (the scroll bar uses `scaleX`).
 - No lazy images inside closed fixed modals.

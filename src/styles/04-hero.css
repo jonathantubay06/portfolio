@@ -356,7 +356,7 @@ h1{
   padding:.42rem 1rem;
   background:rgba(0,212,255,.045);border:1px solid var(--border);
   border-radius:var(--radius-pill);font-size:.82rem;font-weight:600;
-  color:rgba(232,244,255,.72);transition:all .25s;
+  color:rgba(232,244,255,.72);transition:.25s;transition-property:var(--tp);
 }
 .pbadge:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.4);color:var(--cyan)}
 

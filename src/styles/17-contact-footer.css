@@ -64,7 +64,7 @@
   display:flex;align-items:center;gap:.9rem;
   padding:.8rem;border-radius:5px;
   background:var(--surface);border:1px solid var(--border2);
-  transition:all .25s;
+  transition:.25s;transition-property:var(--tp);
 }
 .ci-row:hover{border-color:rgba(0,212,255,.28)}
 .ci-ico{

@@ -42,7 +42,7 @@
   display:inline-flex;align-items:center;gap:.3rem;
   padding:.32rem .8rem;border-radius:var(--radius-sm);font-size:.74rem;
   font-weight:600;letter-spacing:.07em;text-transform:uppercase;
-  text-decoration:none;transition:all var(--transition-fast);border:1px solid;
+  text-decoration:none;transition:var(--transition-fast);transition-property:var(--tp);border:1px solid;
 }
 .c-opt-action-call{color:#27c984;border-color:rgba(39,201,132,.35);background:rgba(39,201,132,.07)}
 .c-opt-action-call:hover{background:rgba(39,201,132,.18);border-color:#27c984}
@@ -139,14 +139,14 @@
   padding:.38rem .85rem;
   background:rgba(0,212,255,.04);border:1px solid var(--border2);
   border-radius:var(--radius-pill);font-size:.77rem;font-weight:500;
-  color:rgba(232,244,255,.75);transition:all .22s;
+  color:rgba(232,244,255,.75);transition:.22s;transition-property:var(--tp);
   text-decoration:none;cursor:pointer;position:relative;overflow:hidden;
 }
 .cbadge:hover{background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.35);color:var(--cyan);transform:scale(1.04) translateY(-1px);box-shadow:0 3px 14px rgba(0,212,255,.12)}
 .cbadge:hover .cbadge-view{opacity:1;max-width:60px;margin-left:.3rem}
 .cbadge:hover .cbadge-year{opacity:0;max-width:0;margin-left:0}
-.cbadge-year{font-size:.68rem;opacity:.4;transition:all .2s;max-width:40px;overflow:hidden;white-space:nowrap}
-.cbadge-view{font-size:.68rem;color:var(--cyan);opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transition:all .22s}
+.cbadge-year{font-size:.68rem;opacity:.4;transition:.2s;transition-property:var(--tp),max-width;max-width:40px;overflow:hidden;white-space:nowrap}
+.cbadge-view{font-size:.68rem;color:var(--cyan);opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transition:.22s;transition-property:var(--tp),max-width}
 
 /* Honors */
 .cbadge.honors{border-color:rgba(251,191,36,.25);background:rgba(251,191,36,.04)}

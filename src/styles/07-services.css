@@ -6,7 +6,7 @@
   display:flex;align-items:flex-start;gap:.85rem;
   padding:1.1rem 1.2rem;
   background:var(--surface);border:1px solid var(--border2);
-  border-radius:var(--radius);transition:all .25s;
+  border-radius:var(--radius);transition:.25s;transition-property:var(--tp);
 }
 .svc-row:hover{border-color:rgba(0,212,255,.28);box-shadow:0 4px 16px rgba(0,212,255,.07)}
 
