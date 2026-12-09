@@ -42,3 +42,8 @@ a.stat-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   .work-features>.proj-card{flex:0 0 86%;scroll-snap-align:start}
   .acc-strip>.acc-item{flex:0 0 70%;scroll-snap-align:start}
 }
+
+/* text rhythm (draft 2026-12-09): headings break into even lines, body
+   text avoids a lone last word. Browsers without it lay out as before. */
+h1,h2,h3,.proj-name,.modal-title{text-wrap:balance}
+p,li,.proj-desc,figcaption{text-wrap:pretty}

@@ -882,6 +882,13 @@
        minute; day 0..1, dusk 0..1 around sunrise and sunset. */
     var dayK = 0, lightAt = -1, NIGHT_FOG = new THREE.Color(0x0a1628), DAY_FOG = new THREE.Color(0x1a3c66);
     var HEMI0 = hemi.color.clone(), HEMI_DAY = new THREE.Color(0xd8ecff);
+    /* chapter mood (draft 2026-12-09): the desk's accent light and a touch
+       of the fog take a colour per chapter and blend along each camera
+       leg, so every section has its own air. Same order as `shots`:
+       hero, services, work, reviews, experience, FAQ, contact. One colour
+       copy per frame, no new lights or passes. */
+    var MOODS = [0x33ccff, 0x2fe6c4, 0x4d8dff, 0xffc46b, 0x86b4ff, 0x52ff9e, 0xffb26b].map(function (c) { return new THREE.Color(c); });
+    var moodCol = new THREE.Color(0x33ccff), fogBase = new THREE.Color(0x0a1628), hemiBase = hemi.color.clone(), keyBase = key.color.clone();
     function manilaHour() {
       var q = /[?&]hour=(\d+(?:\.\d+)?)/.exec(location.search);
       if (q) return +q[1] % 24;
@@ -902,10 +909,11 @@
       renderer.toneMappingExposure = 0.7 + 0.4 * day;
       /* intensities are set per frame with the mood (below); this only
          stores how much daylight to add */
-      dayK = day; hemi.color.copy(HEMI0).lerp(HEMI_DAY, day);
-      key.color.setHex(day > 0.5 ? 0xfff1d6 : 0xcfe6ff);
+      dayK = day; hemiBase.copy(HEMI0).lerp(HEMI_DAY, day); hemi.color.copy(hemiBase);
+      keyBase.setHex(day > 0.5 ? 0xfff1d6 : 0xcfe6ff); key.color.copy(keyBase);
       warm.intensity = 4 + 4 * dusk;
-      if (world.fog) world.fog.color.copy(NIGHT_FOG).lerp(DAY_FOG, day);
+      fogBase.copy(NIGHT_FOG).lerp(DAY_FOG, day);
+      if (world.fog) world.fog.color.copy(fogBase);
       if (bg) bg.day(day, dusk);
       var phase = day > 0.6 ? 'Day' : dusk > 0.3 ? (h < 12 ? 'Dawn' : 'Dusk') : 'Night';
       document.documentElement.setAttribute('data-manila', phase.toLowerCase());
@@ -913,6 +921,11 @@
     }
     function worldTick(t, s, sf) {
       dayLight(t);
+      var mi = Math.min(MOODS.length - 2, Math.floor(s));
+      moodCol.copy(MOODS[mi]).lerp(MOODS[mi + 1], sf);
+      cyan.color.copy(moodCol);
+      hemi.color.copy(hemiBase).lerp(moodCol, 0.45); key.color.copy(keyBase).lerp(moodCol, 0.3);
+      if (world.fog) world.fog.color.copy(fogBase).lerp(moodCol, 0.12);
       if (shell) { shell.rotation.y = t * 0.018; shell.rotation.x = Math.sin(t * 0.05) * 0.08; }
       if (shell2) shell2.rotation.y = -t * 0.03;
       /* in the hero the live wallpaper's plasma is the backdrop; the wire

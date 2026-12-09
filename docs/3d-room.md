@@ -42,6 +42,22 @@ from that folder is used (CC BY 4.0).
   floor, right of the desk; monstera on the floor next to it; neon sign under
   the cabinet; office chair.
 
+## Chapter mood (2026-12-09)
+
+Each chapter tints the room's light as the camera flies to it. `MOODS` in
+`36-hero-3d.js` holds one colour per camera shot, in the same order as
+`shots` (hero, services, work, reviews, experience, FAQ, contact).
+`worldTick` blends the two colours of the current leg into the accent
+point light (fully), the hemisphere light (45%), the key light (30%) and
+the fog (12%). Manila day and night still set the base (`hemiBase`,
+`keyBase`, `fogBase` in `dayLight`). It costs one colour copy per frame:
+no new lights or passes.
+
+To change a chapter's colour, edit its entry in `MOODS`. Adding a camera
+shot means adding a colour at the same index. The mood shows mostly
+during the flights, because a chapter at rest sits behind the blurred
+scrim. Tinting only the point light was tried first and was not visible.
+
 ## Model credits (all CC BY 4.0, Sketchfab)
 
 | File | Model | Author | Sketchfab id |

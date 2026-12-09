@@ -27,6 +27,7 @@ The tokens live in `src/styles/00-base.css` and `23-light-mode.css`. Light mode 
 - Headings use Orbitron (`--font-head`): uppercase, wide tracking (.12em+), short words only.
 - Body uses Plus Jakarta Sans (`--font-body`): `clamp(15.5px,1.6vw,17px)` with 1.75 line height.
 - Scale: `45-typographic-scale.css`. The hero is `clamp(2.1rem,7.6vw,5.75rem)` and section titles are about `clamp(1.7rem,4.6vw,3.4rem)`.
+- Headings use `text-wrap:balance` and body text `text-wrap:pretty` (`57-audit-fixes.css`), so do not add manual line breaks to even out a heading.
 - Small caps-style labels run .62 to .8rem at 700 weight. They must still pass 4.5:1, so check them first in any contrast pass.
 
 ## Shape and depth
