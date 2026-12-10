@@ -195,7 +195,8 @@
 /* ── 4. hover scroll ──────────────────────────────────────────────── */
 /* Sits over the screenshot and under the address bar (raised to z 2).
    Invisible until its full-page capture has loaded
-   (33-card-hover-scroll.js). */
+   (33-card-hover-scroll.js). Plays on hover with a mouse, and while the
+   card is the one in view (.is-playing) on touch screens. */
 .ss-win{position:relative}
 .thumb-ss .ss-win .t-urlbar{position:relative;z-index:2}
 .ss-scroll{
@@ -204,7 +205,8 @@
   opacity:0;pointer-events:none;
   transition:opacity .3s ease,background-position .9s cubic-bezier(.4,0,.2,1);
 }
-.proj-card:hover .ss-scroll.is-ready{
+.proj-card:hover .ss-scroll.is-ready,
+.proj-card.is-playing .ss-scroll.is-ready{
   opacity:1;background-position:50% 100%;
   transition:opacity .3s ease,background-position var(--dur,8s) linear .45s;
 }

@@ -104,6 +104,18 @@ changes (steps in 3d/build_scene.py, "hero poster").
 Regenerating variants after replacing a render is a Pillow resize at
 quality 82 (`method=6`); the widths above are the only ones referenced.
 
+Work cards also carry scroll captures, fetched only when a card plays
+(`33-card-hover-scroll.js`): `img/scroll-<site>.webp` is the desktop page
+(720 wide, up to 2856 tall) and `img/scroll-<site>-m.webp` the phone view
+(360 wide, up to 6240 tall), with `img/preview-<site>-m.webp` (360x780)
+as the handset's still. A card shows the handset when its thumb has
+`.has-phone`. Capture phone views at 390 wide, DPR 2, with a mobile user
+agent but without Playwright `isMobile`; close popups, pin a fixed header
+to the page top, hide floating widgets, and cut the long one-colour bands
+that pinned or 3D sections leave in a full-page capture. Dark sites are
+captured in dark so the window and the handset match. Run
+`uv run --with pillow python make-avif.py` after adding images.
+
 ## Fonts
 
 Orbitron and Plus Jakarta Sans are self-hosted as single variable woff2

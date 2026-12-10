@@ -54,6 +54,7 @@ The tokens live in `src/styles/00-base.css` and `23-light-mode.css`. Light mode 
 
 - **Tech stack:** desktop shows the moving logo marquee (`29-tech-marquee-3d.js`). Phones show the Build / Automate / Ship pipeline (`68-tech-pipeline.css`, `43-tech-pipeline.js`), and that list stays screen-reader-only on desktop.
 - **Phone world:** `42-phone-world.js` and `67-phone-world.css`. It sits behind a .96 scrim, with a mask window over the chapter card on screen. Props are tappable and glow.
+- **Device pair on work cards:** a thumb with `.has-phone` shows the site's phone view in a handset in front of the browser window (end of `47-work-layout.css`). The whole handset stays inside the stage; only the window runs off the floor. Both captures scroll together: on hover with a mouse, and on touch when the card rests mid-screen. Internal tools keep the window alone.
 - **Brand chips:** `.built-ico` tiles are shared by the hero and tech stack.
 
 ## Don'ts

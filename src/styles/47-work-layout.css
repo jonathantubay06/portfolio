@@ -178,6 +178,11 @@
   .proj-feature:nth-child(even) .proj-thumb{
     order:0;min-height:0;aspect-ratio:16/10;
     border-radius:var(--radius) var(--radius) 0 0;
+    /* WebKit sizes a stretched grid item that has an aspect-ratio from its
+       (empty, all-absolute) content height: 0 tall, so 0 wide, and the
+       screenshot vanished on iPhone and iPad. An explicit width makes the
+       ratio run width-to-height in every engine. */
+    width:100%;align-self:start;
   }
   .proj-feature .proj-body{padding:1.6rem}
   .proj-feature .proj-name{font-size:1.3rem}
@@ -206,3 +211,73 @@
 /* inline-block (needed for the ellipsis) drops the flex layout the lock
    glyph relied on, so it becomes an inline box of its own. */
 .thumb-ss .ss-win .t-url::before{display:inline-block;vertical-align:-1px;margin-right:.3rem}
+
+/* ── device pair: phone beside the window ──────────────────────────
+   A card whose thumb carries .has-phone shows the site's phone view in
+   a handset standing in front of the browser window's right edge. The
+   whole handset stays inside the stage; only the window runs off the
+   card's floor. Its capture scrolls in step with the
+   window's (33-card-hover-scroll.js).
+
+   The handset is sized by the stage's height (aspect-ratio gives the
+   width), so it keeps its proportions from a 200px phone-layout stage
+   to a 460px desktop one. Corner radius is an elliptical percentage,
+   which works out to the same pixel radius on both axes at this aspect.
+   The bezel is a box-shadow ring: borders cannot be percentages, and a
+   ring does not eat into the screen. */
+.thumb-ss .ss-phone{
+  position:absolute;z-index:2;right:5%;bottom:7%;
+  height:82%;max-height:430px;aspect-ratio:360/780;
+  border-radius:15%/6.9%;overflow:hidden;
+  background:#0b1220;
+  box-shadow:
+    0 0 0 3px #0c1322,                               /* bezel */
+    0 0 0 4px rgba(255,255,255,.16),                 /* its lit edge */
+    -14px 18px 34px rgba(0,0,0,.6),
+    0 20px 48px -10px rgba(var(--glow),.4);
+  transition:transform .5s cubic-bezier(.2,.7,.3,1);
+}
+.ss-phone .ss-phone-img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:top center;
+}
+/* Camera pill. Sits over the gap between the site's logo and menu. */
+.ss-phone::after{
+  content:'';position:absolute;z-index:3;top:1.6%;left:50%;
+  width:26%;height:2.9%;margin-left:-13%;
+  border-radius:99px;background:#04070d;
+}
+/* The window gives the handset room instead of hiding behind it. */
+.thumb-ss.has-phone .ss-win{left:5%;width:78%}
+.proj-feature .thumb-ss.has-phone .ss-win{left:4%;width:80%}
+/* The handset covers the window's right side, so the screenshot is cropped
+   from the right only and the headline keeps its first letters. */
+.thumb-ss.has-phone .ss-win .ss-img{object-position:left top}
+.proj-feature:hover .ss-phone{transform:translateY(-4%)}
+
+/* Arrives a beat behind the window as the row scrolls in, from further
+   down, so the two separate in depth. Same named timeline as the window
+   (see the note above featSquareUp); `translate` leaves the hover
+   transform alone. */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .proj-feature .ss-phone{
+      animation:featPhoneRise 1ms linear both;
+      animation-timeline:--feat;
+      animation-range:entry 15% cover 50%;
+    }
+    @keyframes featPhoneRise{
+      from{translate:0 34%}
+      to  {translate:0 0}
+    }
+  }
+}
+@media(max-width:900px){
+  /* Stacked layout: the stage is a short 16:10, so the handset takes
+     a little more of its height to stay legible. */
+  .thumb-ss .ss-phone{height:84%;bottom:7%;right:4.5%}
+  .thumb-ss .ss-phone{box-shadow:0 0 0 2.5px #0c1322,0 0 0 3.5px rgba(255,255,255,.16),-8px 12px 22px rgba(0,0,0,.6),0 14px 30px -8px rgba(var(--glow),.4)}
+}
+@media(prefers-reduced-motion:reduce){
+  .thumb-ss .ss-phone{transition:none;animation:none}
+}
